@@ -35,7 +35,7 @@ Agents without MCP can use the CLI with `--json`.
 Needs Node.js 22.18 or later. Tested on macOS and Linux. Windows is not tested yet.
 
 ```sh
-npm install -g ticketbooth
+npm install -g @ticketbooth-app/ticketbooth
 ```
 
 From source:

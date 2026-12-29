@@ -1,6 +1,6 @@
 {
   "name": "@ticketbooth-app/ticketbooth",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Agent-first ticket tracking kept in your repository: an MCP server for AI agents, and a command-line tool that launches a local Jira-style board for you.",
   "keywords": [
     "tickets",

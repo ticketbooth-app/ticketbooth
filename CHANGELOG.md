@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+Board cards show their labels.
+
 ## 0.1.0
 
 First public release: file-based tickets, command line, web board, backlog and sprints, links,

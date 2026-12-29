@@ -20,7 +20,7 @@ const get = (path: string, headers: Record<string, string> = {}) =>
 before(async () => {
   const dir = folder("web", { "README.md": "# Web\n\nA project used to check that every page renders properly.\n", "go.mod": "module web", "icon.svg": "<svg/>" });
   cli(["init", "--key", "WEB", "--name", "Web project"], dir);
-  cli(["create", "First ticket"], dir);
+  cli(["create", "First ticket", "--tags", "card-label"], dir);
   cli(["create", "Second ticket"], dir);
   cli(["link", "WEB-2", "depends on", "WEB-1"], dir);
   write(HOME, { "brand.svg": "<svg/>", "config.yaml": "branding:\n  name: Acme Boards\n  logo: brand.svg\n  footer: Made by Acme\n  url: https://acme.test\n" });
@@ -43,6 +43,10 @@ test("every page renders", async () => {
     assert.equal(r.status, 200, path);
     assert.ok(r.body.includes(expected), `${path} shows ${expected}`);
   }
+});
+
+test("board cards show labels", async () => {
+  assert.ok((await get("/p/WEB")).body.includes('title="card-label"'));
 });
 
 test("branding comes from config.yaml", async () => {

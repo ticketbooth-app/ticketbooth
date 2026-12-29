@@ -81,6 +81,11 @@ export function Board({ tickets, config, epics, projectKey, sprint, blockers }: 
         <CardContent className="flex flex-col gap-2 px-3 wrap-anywhere">
           <span className="leading-snug">{t.title}</span>
           {!lanes && t.epic && epics[t.epic] && <span className="text-muted-foreground truncate text-xs">{epics[t.epic]}</span>}
+          {t.tags && (
+            <span className="flex flex-wrap gap-1">
+              {t.tags.split(", ").map((tag, i) => <Badge key={i} variant="outline" className="max-w-full" title={tag}><span className="truncate">{tag}</span></Badge>)}
+            </span>
+          )}
           <span className="text-muted-foreground flex flex-wrap items-center gap-2 text-xs">
             <span className="inline-flex items-center gap-1"><IssueType type={t.type} size={13} /> {t.type}</span>
             <span className="font-mono text-[11px]">{t.id}</span>
